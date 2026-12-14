@@ -115,9 +115,9 @@ module SnFoil
       end
     end
 
-    def run_action_primary(method, block, **options)
-      return send(method, **options) if method
-      return instance_exec(**options, &block) if block
+    def run_action_primary(method, block, **)
+      return send(method, **) if method
+      return instance_exec(**, &block) if block
 
       true
     end
