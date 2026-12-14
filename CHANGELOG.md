@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Require Ruby 3.3 or newer (previously 3.0). ([#8](https://github.com/limited-effort/snfoil-context/pull/8))
+
 ## [1.3.1] - 2025-08-11
 
 ### Changed
