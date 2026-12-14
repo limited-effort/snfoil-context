@@ -53,12 +53,12 @@ module SnFoil
           @entity = keywords[:entity]
         end
 
-        def authorize(name, **options)
+        def authorize(name, **)
           configured_call = self.class.snfoil_authorizations&.fetch(name.to_sym, nil)
           configured_call ||= self.class.snfoil_authorizations&.fetch(nil, nil)
 
           if configured_call
-            run_hook(configured_call, **options)
+            run_hook(configured_call, **)
           else
             SnFoil.logger.info "No configuration for #{name} in #{self.class.name}. Authorize not called" if SnFoil.respond_to?(:logger)
             true
@@ -75,9 +75,9 @@ module SnFoil
           instance_exec(**options, &hook[:block])
         end
 
-        def hook_valid?(hook, **options)
-          return false if !hook[:if].nil? && hook[:if].call(**options) == false
-          return false if !hook[:unless].nil? && hook[:unless].call(**options) == true
+        def hook_valid?(hook, **)
+          return false if !hook[:if].nil? && hook[:if].call(**) == false
+          return false if !hook[:unless].nil? && hook[:unless].call(**) == true
 
           true
         end
